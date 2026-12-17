@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -14,29 +14,82 @@ import { categories, profile, type Activity, type Category, type Experience, typ
 
 /* ───────────────────────── Navbar ───────────────────────── */
 
+// Sections on the home page that the navbar links to.
+const HOME_SECTIONS = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'activities', label: 'Activities' },
+]
+
+// Which home section is currently on screen (for highlighting the navbar).
+function useActiveSection(enabled: boolean) {
+  const [active, setActive] = useState<string | null>(null)
+  useEffect(() => {
+    if (!enabled) {
+      setActive(null)
+      return
+    }
+    const onScroll = () => {
+      let current: string | null = null
+      for (const s of HOME_SECTIONS) {
+        const el = document.getElementById(s.id)
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = s.id
+      }
+      setActive(current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [enabled])
+  return active
+}
+
 export function Navbar() {
-  const pill = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const onHome = pathname === '/'
+  const activeSection = useActiveSection(onHome)
+
+  const pill = (isActive: boolean) =>
+    `shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
       isActive ? 'bg-ink text-paper' : 'text-ink-soft hover:text-ink hover:bg-ink/5'
     }`
+
+  const goToSection = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    if (onHome) {
+      // Already on the home page: scroll there (works on repeat clicks too).
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+      window.history.replaceState(window.history.state, '', `/#${id}`)
+    } else {
+      navigate(`/#${id}`)
+    }
+  }
+
+  const goHome = (e: React.MouseEvent) => {
+    if (onHome) {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.history.replaceState(window.history.state, '', '/')
+    }
+  }
+
   return (
-    <header className="sticky top-4 z-50 flex justify-center px-4">
-      <nav className="flex items-center gap-1 rounded-full border border-line bg-card/85 p-1 shadow-sm backdrop-blur-md">
-        <NavLink to="/" end className={pill}>
+    <header className="sticky top-4 z-50 flex justify-center px-3">
+      <nav className="flex max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl border border-line bg-card/85 p-1 shadow-sm backdrop-blur-md md:flex-nowrap md:rounded-full">
+        <NavLink to="/" end onClick={goHome} className={({ isActive }) => pill(isActive && !activeSection)}>
           Home
         </NavLink>
         {categories.map((c) => (
-          <NavLink key={c.slug} to={`/work/${c.slug}`} className={pill}>
+          <NavLink key={c.slug} to={`/work/${c.slug}`} className={({ isActive }) => pill(isActive)}>
             {c.navLabel}
           </NavLink>
         ))}
-        <span className="mx-1 h-4 w-px bg-line" />
-        <a href="/#experience" className={pill({ isActive: false })}>
-          Experience
-        </a>
-        <a href="/#activities" className={`${pill({ isActive: false })} hidden sm:inline`}>
-          Activities
-        </a>
+        <span className="mx-1 hidden h-4 w-px shrink-0 bg-line md:block" />
+        {HOME_SECTIONS.map((s) => (
+          <a key={s.id} href={`/#${s.id}`} onClick={goToSection(s.id)} className={pill(activeSection === s.id)}>
+            {s.label}
+          </a>
+        ))}
       </nav>
     </header>
   )

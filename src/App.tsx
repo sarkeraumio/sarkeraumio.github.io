@@ -30,7 +30,7 @@ function Home() {
     <>
       <Hero />
       <CategoryGrid />
-      <section id="experience" className="mx-auto mt-20 max-w-6xl scroll-mt-24 px-4">
+      <section id="experience" className="mx-auto mt-20 max-w-6xl scroll-mt-32 px-4">
         <SectionLabel>Work experience</SectionLabel>
         <ol className="relative mt-8 space-y-12 before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-line">
           {experience.map((e) => (
@@ -38,7 +38,7 @@ function Home() {
           ))}
         </ol>
       </section>
-      <section id="activities" className="mx-auto mt-20 max-w-6xl scroll-mt-24 px-4">
+      <section id="activities" className="mx-auto mt-20 max-w-6xl scroll-mt-32 px-4">
         <SectionLabel>Extra-curricular activities</SectionLabel>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {activities.map((a) => (
