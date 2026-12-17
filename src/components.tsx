@@ -1,0 +1,294 @@
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Image as ImageIcon,
+  Mail,
+  MapPin,
+  Phone,
+} from 'lucide-react'
+import { categories, profile, type Category, type Experience, type Project } from './data'
+
+/* ───────────────────────── Navbar ───────────────────────── */
+
+export function Navbar() {
+  const pill = ({ isActive }: { isActive: boolean }) =>
+    `px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+      isActive ? 'bg-ink text-paper' : 'text-ink-soft hover:text-ink hover:bg-ink/5'
+    }`
+  return (
+    <header className="sticky top-4 z-50 flex justify-center px-4">
+      <nav className="flex items-center gap-1 rounded-full border border-line bg-card/85 p-1 shadow-sm backdrop-blur-md">
+        <NavLink to="/" end className={pill}>
+          Home
+        </NavLink>
+        {categories.map((c) => (
+          <NavLink key={c.slug} to={`/work/${c.slug}`} className={pill}>
+            {c.navLabel}
+          </NavLink>
+        ))}
+        <span className="mx-1 h-4 w-px bg-line" />
+        <a href="/#experience" className={pill({ isActive: false })}>
+          Experience
+        </a>
+      </nav>
+    </header>
+  )
+}
+
+/* ───────────────────────── Hero ───────────────────────── */
+
+function initials(name: string) {
+  return name
+    .split(' ')
+    .map((p) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+}
+
+function IconButton({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      aria-label={label}
+      title={label}
+      target={href.startsWith('http') ? '_blank' : undefined}
+      rel="noreferrer"
+      className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-card text-ink transition hover:-translate-y-0.5 hover:border-ink/40"
+    >
+      {children}
+    </a>
+  )
+}
+
+export function Hero() {
+  const [first, ...rest] = profile.name.split(' ')
+  return (
+    <section className="mx-auto mt-10 max-w-6xl px-4">
+      <div className="grid items-center gap-10 rounded-3xl border border-line bg-card p-8 shadow-[0_1px_0_rgba(0,0,0,0.03)] md:grid-cols-[280px_1fr] md:p-14">
+        <div className="mx-auto">
+          <div className="relative grid h-56 w-56 place-items-center overflow-hidden rounded-full border-[3px] border-ink bg-ink/5 md:h-64 md:w-64">
+            {profile.photo ? (
+              <img src={profile.photo} alt={profile.name} className="h-full w-full object-cover" />
+            ) : (
+              <span className="font-mono text-5xl font-medium text-ink/70">{initials(profile.name)}</span>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-soft">{profile.headline}</p>
+          <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+            Hey! I am
+            <br />
+            {first} <span className="text-accent">{rest.join(' ')}</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{profile.bio}</p>
+          <p className="mt-4 text-sm font-semibold">{profile.status}</p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <a
+              href={profile.cvUrl}
+              download
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-ink/90"
+            >
+              <Download size={16} /> Download CV
+            </a>
+            <IconButton href={profile.linkedin} label="LinkedIn">
+              <span className="text-sm font-bold">in</span>
+            </IconButton>
+            <IconButton href={profile.github} label="GitHub">
+              <span className="font-mono text-xs font-semibold">gh</span>
+            </IconButton>
+            <IconButton href={`mailto:${profile.email}`} label="Email">
+              <Mail size={16} />
+            </IconButton>
+            <IconButton href={`tel:${profile.phone.replace(/\s/g, '')}`} label="Phone">
+              <Phone size={16} />
+            </IconButton>
+          </div>
+          <p className="mt-4 flex items-center gap-1.5 text-xs text-ink-soft">
+            <MapPin size={13} /> {profile.location}
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ───────────────────────── Category cards ───────────────────────── */
+
+export function CategoryGrid() {
+  return (
+    <section className="mx-auto mt-20 max-w-6xl px-4">
+      <SectionLabel>Explore the work</SectionLabel>
+      <div className="mt-6 grid gap-5 md:grid-cols-3">
+        {categories.map((c, i) => (
+          <CategoryCard key={c.slug} category={c} index={i} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function CategoryCard({ category, index }: { category: Category; index: number }) {
+  return (
+    <Link
+      to={`/work/${category.slug}`}
+      className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition hover:-translate-y-1 hover:border-ink/40 hover:shadow-lg hover:shadow-ink/5"
+    >
+      <div className="flex items-baseline justify-between">
+        <span className="font-mono text-3xl font-medium text-ink/25">{String(index + 1).padStart(2, '0')}</span>
+        <span className="font-mono text-[11px] uppercase tracking-wider text-ink-soft">{category.countLabel}</span>
+      </div>
+      <h3 className="mt-8 text-xl font-semibold">{category.title}</h3>
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{category.blurb}</p>
+      <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold">
+        View work
+        <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </span>
+    </Link>
+  )
+}
+
+export function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3">
+      <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-soft">{children}</span>
+      <span className="h-px flex-1 bg-line" />
+    </div>
+  )
+}
+
+/* ───────────────────────── Carousel ───────────────────────── */
+
+export function Carousel({ images, alt }: { images: string[]; alt: string }) {
+  const [i, setI] = useState(0)
+  const total = Math.max(images.length, 1)
+  const go = (d: number) => setI((v) => (v + d + total) % total)
+
+  return (
+    <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-ink/[0.04]">
+      {images.length ? (
+        <img src={images[i]} alt={`${alt} — image ${i + 1}`} className="h-full w-full object-cover" />
+      ) : (
+        <div className="grid h-full w-full place-items-center text-ink/30">
+          <div className="flex flex-col items-center gap-2">
+            <ImageIcon size={28} />
+            <span className="font-mono text-[11px] uppercase tracking-wider">Add images in data.ts</span>
+          </div>
+        </div>
+      )}
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={() => go(-1)}
+            aria-label="Previous image"
+            className="absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-card/90 shadow"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            onClick={() => go(1)}
+            aria-label="Next image"
+            className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-card/90 shadow"
+          >
+            <ChevronRight size={16} />
+          </button>
+        </>
+      )}
+      <span className="absolute bottom-2 right-2 rounded-full bg-ink/80 px-2 py-0.5 font-mono text-[10px] text-paper">
+        {i + 1} / {total}
+      </span>
+    </div>
+  )
+}
+
+/* ───────────────────────── Project card ───────────────────────── */
+
+export function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="rounded-2xl border border-line bg-card p-4">
+      <Carousel images={project.images} alt={project.title} />
+      <h4 className="mt-4 font-semibold">{project.title}</h4>
+      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{project.summary}</p>
+      {project.details && (
+        <ul className="mt-2 space-y-1 text-sm leading-relaxed text-ink-soft">
+          {project.details.map((d) => (
+            <li key={d} className="flex gap-2">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/40" />
+              {d}
+            </li>
+          ))}
+        </ul>
+      )}
+      {project.tags && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {project.tags.map((t) => (
+            <span key={t} className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-ink-soft">
+              {t}
+            </span>
+          ))}
+        </div>
+      )}
+    </article>
+  )
+}
+
+/* ───────────────────────── Experience timeline ───────────────────────── */
+
+export function ExperienceItem({ item }: { item: Experience }) {
+  return (
+    <li className="relative pl-8">
+      <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full border-2 border-ink bg-paper" />
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="text-lg font-semibold">{item.company}</h3>
+        <span className="font-mono text-xs text-ink-soft">{item.dates}</span>
+      </div>
+      <div className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-ink-soft">
+        <span className="font-medium text-ink">{item.role}</span>
+        <span className="inline-flex items-center gap-1">
+          <MapPin size={12} /> {item.location}
+        </span>
+      </div>
+      {item.bullets && (
+        <ul className="mt-3 space-y-1 text-sm leading-relaxed text-ink-soft">
+          {item.bullets.map((b) => (
+            <li key={b} className="flex gap-2">
+              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/40" />
+              {b}
+            </li>
+          ))}
+        </ul>
+      )}
+      {item.projects && (
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {item.projects.map((p) => (
+            <ProjectCard key={p.title} project={p} />
+          ))}
+        </div>
+      )}
+    </li>
+  )
+}
+
+/* ───────────────────────── Footer ───────────────────────── */
+
+export function Footer() {
+  return (
+    <footer className="mx-auto mt-24 max-w-6xl px-4 pb-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs text-ink-soft">
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+        <a href={`mailto:${profile.email}`} className="hover:text-ink">
+          {profile.email}
+        </a>
+      </div>
+    </footer>
+  )
+}
