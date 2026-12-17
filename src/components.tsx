@@ -201,7 +201,12 @@ export function Carousel({ images, alt }: { images: string[]; alt: string }) {
   return (
     <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-ink/[0.04]">
       {images.length ? (
-        <img src={images[i]} alt={`${alt} — image ${i + 1}`} className="h-full w-full object-cover" />
+        <img
+          src={images[i]}
+          alt={`${alt} — image ${i + 1}`}
+          loading="lazy"
+          className="h-full w-full bg-white object-contain"
+        />
       ) : (
         <div className="grid h-full w-full place-items-center text-ink/30">
           <div className="flex flex-col items-center gap-2">
@@ -240,8 +245,8 @@ export function Carousel({ images, alt }: { images: string[]; alt: string }) {
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="rounded-2xl border border-line bg-card p-4">
-      <Carousel images={project.images} alt={project.title} />
-      <div className="mt-4 flex items-start justify-between gap-3">
+      {project.images.length > 0 && <Carousel images={project.images} alt={project.title} />}
+      <div className={`${project.images.length > 0 ? 'mt-4' : 'mt-1'} flex items-start justify-between gap-3`}>
         <h4 className="font-semibold">
           {project.title}
           {project.status && (
