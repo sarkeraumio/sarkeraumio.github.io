@@ -10,7 +10,7 @@ import {
   MapPin,
   Phone,
 } from 'lucide-react'
-import { categories, profile, type Category, type Experience, type Project } from './data'
+import { categories, profile, type Activity, type Category, type Experience, type Project } from './data'
 
 /* ───────────────────────── Navbar ───────────────────────── */
 
@@ -33,6 +33,9 @@ export function Navbar() {
         <span className="mx-1 h-4 w-px bg-line" />
         <a href="/#experience" className={pill({ isActive: false })}>
           Experience
+        </a>
+        <a href="/#activities" className={`${pill({ isActive: false })} hidden sm:inline`}>
+          Activities
         </a>
       </nav>
     </header>
@@ -88,28 +91,52 @@ export function Hero() {
             {first} <span className="text-accent">{rest.join(' ')}</span>
           </h1>
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{profile.bio}</p>
+          {profile.bio2 && (
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ink-soft">{profile.bio2}</p>
+          )}
           <p className="mt-4 text-sm font-semibold">{profile.status}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            <a
-              href={profile.cvUrl}
-              download
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-ink/90"
-            >
-              <Download size={16} /> Download CV
-            </a>
+            {profile.cvUrl ? (
+              <a
+                href={profile.cvUrl}
+                download
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-ink/90"
+              >
+                <Download size={16} /> Download CV
+              </a>
+            ) : (
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-ink px-4 text-sm font-semibold text-paper transition hover:-translate-y-0.5 hover:bg-ink/90"
+              >
+                <Mail size={16} /> Get in touch
+              </a>
+            )}
             <IconButton href={profile.linkedin} label="LinkedIn">
               <span className="text-sm font-bold">in</span>
             </IconButton>
             <IconButton href={profile.github} label="GitHub">
               <span className="font-mono text-xs font-semibold">gh</span>
             </IconButton>
+            {profile.orcid && (
+              <IconButton href={profile.orcid} label="ORCID">
+                <span className="font-mono text-xs font-semibold">iD</span>
+              </IconButton>
+            )}
+            {profile.researchgate && (
+              <IconButton href={profile.researchgate} label="ResearchGate">
+                <span className="text-xs font-bold">RG</span>
+              </IconButton>
+            )}
             <IconButton href={`mailto:${profile.email}`} label="Email">
               <Mail size={16} />
             </IconButton>
-            <IconButton href={`tel:${profile.phone.replace(/\s/g, '')}`} label="Phone">
-              <Phone size={16} />
-            </IconButton>
+            {profile.phone && (
+              <IconButton href={`tel:${profile.phone.replace(/\s/g, '')}`} label="Phone">
+                <Phone size={16} />
+              </IconButton>
+            )}
           </div>
           <p className="mt-4 flex items-center gap-1.5 text-xs text-ink-soft">
             <MapPin size={13} /> {profile.location}
@@ -214,7 +241,26 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="rounded-2xl border border-line bg-card p-4">
       <Carousel images={project.images} alt={project.title} />
-      <h4 className="mt-4 font-semibold">{project.title}</h4>
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <h4 className="font-semibold">
+          {project.title}
+          {project.status && (
+            <span className="ml-2 rounded-full bg-accent/10 px-2 py-0.5 align-middle font-mono text-[10px] font-medium text-accent">
+              {project.status}
+            </span>
+          )}
+        </h4>
+        {project.link && (
+          <a
+            href={project.link.url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-0.5 text-xs font-semibold text-ink-soft hover:text-ink"
+          >
+            {project.link.label} <ArrowUpRight size={13} />
+          </a>
+        )}
+      </div>
       <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{project.summary}</p>
       {project.details && (
         <ul className="mt-2 space-y-1 text-sm leading-relaxed text-ink-soft">
@@ -251,9 +297,11 @@ export function ExperienceItem({ item }: { item: Experience }) {
       </div>
       <div className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-ink-soft">
         <span className="font-medium text-ink">{item.role}</span>
-        <span className="inline-flex items-center gap-1">
-          <MapPin size={12} /> {item.location}
-        </span>
+        {item.location && (
+          <span className="inline-flex items-center gap-1">
+            <MapPin size={12} /> {item.location}
+          </span>
+        )}
       </div>
       {item.bullets && (
         <ul className="mt-3 space-y-1 text-sm leading-relaxed text-ink-soft">
@@ -273,6 +321,24 @@ export function ExperienceItem({ item }: { item: Experience }) {
         </div>
       )}
     </li>
+  )
+}
+
+/* ───────────────────────── Activities ───────────────────────── */
+
+export function ActivityCard({ item }: { item: Activity }) {
+  return (
+    <article className="rounded-2xl border border-line bg-card p-5">
+      <h3 className="font-semibold">{item.title}</h3>
+      <ul className="mt-2 space-y-1 text-sm leading-relaxed text-ink-soft">
+        {item.bullets.map((b) => (
+          <li key={b} className="flex gap-2">
+            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/40" />
+            {b}
+          </li>
+        ))}
+      </ul>
+    </article>
   )
 }
 

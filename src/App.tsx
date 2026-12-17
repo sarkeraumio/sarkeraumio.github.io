@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { categories, experience } from './data'
+import { activities, categories, experience } from './data'
 import {
+  ActivityCard,
   CategoryGrid,
   ExperienceItem,
   Footer,
@@ -36,6 +37,14 @@ function Home() {
             <ExperienceItem key={e.company + e.role} item={e} />
           ))}
         </ol>
+      </section>
+      <section id="activities" className="mx-auto mt-20 max-w-6xl scroll-mt-24 px-4">
+        <SectionLabel>Extra-curricular activities</SectionLabel>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {activities.map((a) => (
+            <ActivityCard key={a.title} item={a} />
+          ))}
+        </div>
       </section>
     </>
   )
