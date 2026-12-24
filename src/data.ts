@@ -126,6 +126,21 @@ export const categories: Category[] = [
         tags: ['IPT', 'LCC-S', 'Simulink', 'SAE J2954'],
       },
       {
+        title: '3.3 V Buck Converter',
+        summary:
+          'A compact 2-layer step-down converter in KiCad that produces a 3.3 V rail, built around the TI LMR50410, a synchronous buck regulator rated for 4–36 V input and up to 1 A output.',
+        details: [
+          'Designed the power stage around the 700 kHz regulator: input and output capacitors, power inductor and bootstrap capacitor.',
+          'Set the 3.3 V output with a feedback divider against the 1.0 V internal reference, placed close to the FB pin to limit noise pickup.',
+          'Routed the output-voltage sense trace on the bottom layer, away from the inductor and switching node.',
+          'Used wide copper for the input, output and switch-node paths, with ground pours on both layers and vias under the regulator to spread heat.',
+          'Tied the enable pin to the input so the converter starts by itself when power is applied.',
+          'Added labelled 3-pin input and output headers and four grounded mounting holes for use as a drop-in power module.',
+        ],
+        images: ['/images/buck-3d.png', '/images/buck-layout.png', '/images/buck-board.png'],
+        tags: ['KiCad', 'Buck converter', 'LMR50410', '2-layer'],
+      },
+      {
         title: 'STM32 Microcontroller Development Board',
         summary:
           'A 2-layer STM32F411 development board in KiCad with USB, SWD programming/debug, onboard power supply, user switches and mounting holes.',
