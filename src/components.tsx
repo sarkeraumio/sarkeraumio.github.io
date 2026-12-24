@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
+  ArrowRight,
   ArrowUpRight,
+  Bot,
+  Box,
   ChevronLeft,
   ChevronRight,
+  CircuitBoard,
   Download,
   Image as ImageIcon,
   Mail,
@@ -202,6 +206,8 @@ export function Hero() {
 
 /* ───────────────────────── Category cards ───────────────────────── */
 
+const categoryIcons = { robot: Bot, circuit: CircuitBoard, box: Box }
+
 export function CategoryGrid() {
   return (
     <section className="mx-auto mt-20 max-w-6xl px-4">
@@ -216,20 +222,43 @@ export function CategoryGrid() {
 }
 
 function CategoryCard({ category, index }: { category: Category; index: number }) {
+  const Icon = categoryIcons[category.icon]
   return (
     <Link
       to={`/work/${category.slug}`}
-      className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition hover:-translate-y-1 hover:border-ink/40 hover:shadow-lg hover:shadow-ink/5"
+      className="group relative flex flex-col rounded-2xl border border-line bg-card p-7 transition hover:-translate-y-1 hover:border-ink/40 hover:shadow-lg hover:shadow-ink/5"
     >
-      <div className="flex items-baseline justify-between">
-        <span className="font-mono text-3xl font-medium text-ink/25">{String(index + 1).padStart(2, '0')}</span>
-        <span className="font-mono text-[11px] uppercase tracking-wider text-ink-soft">{category.countLabel}</span>
+      {/* drawing-sheet corner marks */}
+      <span aria-hidden className="absolute left-3 top-3 h-2.5 w-2.5 border-l border-t border-accent/50" />
+      <span aria-hidden className="absolute bottom-3 right-3 h-2.5 w-2.5 border-b border-r border-accent/50" />
+
+      <div className="flex items-start justify-between">
+        <span className="grid h-12 w-12 place-items-center rounded-xl border border-line bg-paper text-ink transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+          <Icon size={22} strokeWidth={1.75} />
+        </span>
+        <span className="font-mono text-xs text-ink-soft">{String(index + 1).padStart(2, '0')}</span>
       </div>
-      <h3 className="mt-8 text-xl font-semibold">{category.title}</h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">{category.blurb}</p>
-      <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold">
+
+      <h3 className="mt-6 text-xl font-bold tracking-tight">{category.title}</h3>
+      <p className="mt-1 font-mono text-xs text-ink-soft">{category.countLabel}</p>
+      <span aria-hidden className="mt-4 h-px w-8 bg-accent transition-all group-hover:w-14" />
+      <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft">{category.blurb}</p>
+
+      <div className="mt-5 grid grid-cols-3 gap-2">
+        {category.previews.map((src) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            loading="lazy"
+            className="aspect-[4/3] w-full rounded-lg border border-line bg-white object-cover"
+          />
+        ))}
+      </div>
+
+      <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
         View work
-        <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowRight size={16} className="transition group-hover:translate-x-1" />
       </span>
     </Link>
   )

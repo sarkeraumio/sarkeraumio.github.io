@@ -20,6 +20,8 @@ export type Category = {
   navLabel: string
   countLabel: string
   blurb: string
+  icon: 'robot' | 'circuit' | 'box'
+  previews: string[] // small pictures on the front-page card (4:3, in /public/images/thumbs)
   projects: Project[]
 }
 
@@ -61,6 +63,12 @@ export const categories: Category[] = [
     navLabel: 'Robotics',
     countLabel: '',
     blurb: 'ROS 2 autonomy with SLAM and navigation, wireless-controlled machines and FPV robots.',
+    icon: 'robot',
+    previews: [
+      '/images/thumbs/autonomous-car.jpg',
+      '/images/thumbs/pingpong-machine.jpg',
+      '/images/thumbs/crane-car-1.jpg',
+    ],
     projects: [
       {
         title: 'Autonomous Car',
@@ -109,6 +117,12 @@ export const categories: Category[] = [
     navLabel: 'PCB & Power',
     countLabel: '',
     blurb: 'KiCad board design from schematic to DRC, and an 85 kHz wireless charging system for drones.',
+    icon: 'circuit',
+    previews: [
+      '/images/thumbs/buck-3d.jpg',
+      '/images/thumbs/stm32-3d.jpg',
+      '/images/thumbs/uav-3.jpg',
+    ],
     projects: [
       {
         title: 'Wireless Charging for UAVs / Drones',
@@ -183,6 +197,12 @@ export const categories: Category[] = [
     navLabel: 'Embedded & 3D',
     countLabel: '',
     blurb: 'Health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
+    icon: 'box',
+    previews: [
+      '/images/thumbs/dog-collar-pcb.jpg',
+      '/images/thumbs/abr-cad.jpg',
+      '/images/thumbs/bp-monitor.jpg',
+    ],
     projects: [
       {
         title: 'Blood Pressure Monitoring System',
