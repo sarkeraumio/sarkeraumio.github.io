@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  All site content lives here. Edit this file to update the site.
 //  Images: drop files in /public/images and reference them as
-//  "/images/my-photo.jpg". An empty `images` array shows a placeholder.
+//  "/images/my-photo.jpg". All of them are shown on the page.
 // ─────────────────────────────────────────────────────────────
 
 export type Project = {

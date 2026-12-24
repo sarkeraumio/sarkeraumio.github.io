@@ -2,10 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
   Download,
-  Image as ImageIcon,
   Mail,
   MapPin,
   Phone,
@@ -244,51 +241,19 @@ export function SectionLabel({ children }: { children: React.ReactNode }) {
   )
 }
 
-/* ───────────────────────── Carousel ───────────────────────── */
+/* ───────────────────────── Gallery ───────────────────────── */
 
-export function Carousel({ images, alt }: { images: string[]; alt: string }) {
-  const [i, setI] = useState(0)
-  const total = Math.max(images.length, 1)
-  const go = (d: number) => setI((v) => (v + d + total) % total)
-
+// Shows every project image at once, side by side (stacked on phones).
+export function Gallery({ images, alt }: { images: string[]; alt: string }) {
+  const columns =
+    images.length === 1 ? 'sm:max-w-xl' : images.length === 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2'
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-ink/[0.04]">
-      {images.length ? (
-        <img
-          src={images[i]}
-          alt={`${alt} — image ${i + 1}`}
-          loading="lazy"
-          className="h-full w-full bg-white object-contain"
-        />
-      ) : (
-        <div className="grid h-full w-full place-items-center text-ink/30">
-          <div className="flex flex-col items-center gap-2">
-            <ImageIcon size={28} />
-            <span className="font-mono text-[11px] uppercase tracking-wider">Add images in data.ts</span>
-          </div>
+    <div className={`grid gap-3 ${columns}`}>
+      {images.map((src, i) => (
+        <div key={src} className="aspect-[4/3] overflow-hidden rounded-xl border border-line bg-white">
+          <img src={src} alt={`${alt} — image ${i + 1}`} loading="lazy" className="h-full w-full object-contain" />
         </div>
-      )}
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={() => go(-1)}
-            aria-label="Previous image"
-            className="absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-card/90 shadow"
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            onClick={() => go(1)}
-            aria-label="Next image"
-            className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-card/90 shadow"
-          >
-            <ChevronRight size={16} />
-          </button>
-        </>
-      )}
-      <span className="absolute bottom-2 right-2 rounded-full bg-ink/80 px-2 py-0.5 font-mono text-[10px] text-paper">
-        {i + 1} / {total}
-      </span>
+      ))}
     </div>
   )
 }
@@ -298,7 +263,7 @@ export function Carousel({ images, alt }: { images: string[]; alt: string }) {
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="rounded-2xl border border-line bg-card p-4">
-      {project.images.length > 0 && <Carousel images={project.images} alt={project.title} />}
+      {project.images.length > 0 && <Gallery images={project.images} alt={project.title} />}
       <div className={`${project.images.length > 0 ? 'mt-4' : 'mt-1'} flex items-start justify-between gap-3`}>
         <h4 className="font-semibold">
           {project.title}
