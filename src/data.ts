@@ -240,6 +240,7 @@ export const categories: Category[] = [
           'Still to do: write the firmware, build a prototype and test it.',
         ],
         images: [
+          '/images/lantern-model.png',
           '/images/lantern-cad.jpg',
           '/images/lantern-section.jpg',
           '/images/lantern-exploded.jpg',
