@@ -199,7 +199,7 @@ export const categories: Category[] = [
     blurb: 'Wearable sensors, health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
     icon: 'box',
     previews: [
-      '/images/thumbs/imu-strap.jpg',
+      '/images/thumbs/imu-strap-board.jpg',
       '/images/thumbs/dog-collar-pcb.jpg',
       '/images/thumbs/abr-cad.jpg',
     ],
@@ -217,9 +217,7 @@ export const categories: Category[] = [
           'Still to do: finish the PCB routing (nearly done on the node and dongle, not started on the dock), write the firmware and build a prototype.',
         ],
         images: [
-          '/images/imu-strap-open.jpg',
           '/images/imu-strap-node.jpg',
-          '/images/imu-strap-enclosure.jpg',
           '/images/imu-strap-dongle.jpg',
           '/images/imu-strap-dock.jpg',
         ],
