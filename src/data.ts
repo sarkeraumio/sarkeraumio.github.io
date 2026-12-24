@@ -56,7 +56,7 @@ export const profile = {
   researchgate: 'https://www.researchgate.net/profile/Aumio-Sarker',
 }
 
-// These two appear in more than one section, so they are written once here.
+// Projects written once here and listed by name in the sections below (Desk Buddy is in two).
 const deskBuddy: Project = {
   title: 'Desk Buddy',
   summary:
@@ -240,15 +240,14 @@ export const categories: Category[] = [
     title: 'Embedded & 3D Design',
     navLabel: 'Embedded & 3D',
     countLabel: '',
-    blurb: 'Wearable sensors, an algae air purifier, an ESP32 desk companion, health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
+    blurb: 'An algae air purifier, an ESP32 desk companion, wearable and health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
     icon: 'box',
     previews: [
-      '/images/thumbs/imu-strap-board.jpg',
       '/images/thumbs/lantern-cad.jpg',
       '/images/thumbs/desk-buddy.jpg',
+      '/images/thumbs/dog-collar-pcb.jpg',
     ],
     projects: [
-      imuStrap,
       {
         title: 'Lantern: Algae Air Purifier',
         summary:
