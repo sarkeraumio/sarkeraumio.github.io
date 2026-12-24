@@ -196,12 +196,12 @@ export const categories: Category[] = [
     title: 'Embedded & 3D Design',
     navLabel: 'Embedded & 3D',
     countLabel: '',
-    blurb: 'Wearable sensors, an algae air purifier, health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
+    blurb: 'Wearable sensors, an algae air purifier, an ESP32 desk companion, health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
     icon: 'box',
     previews: [
       '/images/thumbs/imu-strap-board.jpg',
       '/images/thumbs/lantern-cad.jpg',
-      '/images/thumbs/dog-collar-pcb.jpg',
+      '/images/thumbs/desk-buddy.jpg',
     ],
     projects: [
       {
@@ -245,6 +245,24 @@ export const categories: Category[] = [
         ],
         tags: ['Fusion 360', 'Product design', 'ESP32', 'Python'],
         link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/lantern-algae-air-purifier' },
+        status: 'Design study',
+      },
+      {
+        title: 'Desk Buddy',
+        summary:
+          'A custom ESP32-C3 board for a small battery-powered desk companion that will show the time, weather and animated faces, and react to touch. The PCB design is done, but it has not been built or tested.',
+        details: [
+          'Designed a 44 × 35 mm 2-layer board in KiCad with 35 components. It passes the electrical and design rule checks with 0 errors.',
+          'Built it around an ESP32-C3-MINI-1 module with Wi-Fi and Bluetooth LE, with its antenna extending past the board edge for better signal.',
+          'Added USB-C charging with a BQ24074, which can run the board while the LiPo battery charges, plus a 3.3 V regulator and ESD protection.',
+          'Built the touch button into the PCB as a copper pad, read by a TTP223 touch chip.',
+          'Added a connector for a 128 × 64 OLED, battery voltage sensing, and test pads for a buzzer and an RGB LED.',
+          'Calculated about 44 hours of battery life on a 500 mAh cell, based on an assumed usage pattern.',
+          'Still to do: final part and footprint checks, order and test the board, then write the firmware and design the case.',
+        ],
+        images: ['/images/desk-buddy-board.png', '/images/desk-buddy-angled.jpg'],
+        tags: ['KiCad', 'ESP32-C3', 'USB-C', 'LiPo'],
+        link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/desk-buddy' },
         status: 'Design study',
       },
       {
