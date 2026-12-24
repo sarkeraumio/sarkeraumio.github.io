@@ -56,7 +56,7 @@ export const profile = {
   researchgate: 'https://www.researchgate.net/profile/Aumio-Sarker',
 }
 
-// Projects written once here and listed by name in the sections below (Desk Buddy is in two).
+// Projects written once here and listed by name in the PCB & Power section below.
 const deskBuddy: Project = {
   title: 'Desk Buddy',
   summary:
@@ -240,12 +240,12 @@ export const categories: Category[] = [
     title: 'Embedded & 3D Design',
     navLabel: 'Embedded & 3D',
     countLabel: '',
-    blurb: 'An algae air purifier, an ESP32 desk companion, wearable and health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
+    blurb: 'An algae air purifier, wearable and health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
     icon: 'box',
     previews: [
       '/images/thumbs/lantern-cad.jpg',
-      '/images/thumbs/desk-buddy.jpg',
       '/images/thumbs/dog-collar-pcb.jpg',
+      '/images/thumbs/abr-cad.jpg',
     ],
     projects: [
       {
@@ -270,7 +270,6 @@ export const categories: Category[] = [
         link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/lantern-algae-air-purifier' },
         status: 'Design study',
       },
-      deskBuddy,
       {
         title: 'Blood Pressure Monitoring System',
         summary: 'An automatic, cuff-based blood pressure monitor powered by a BBC micro:bit.',
