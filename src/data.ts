@@ -73,7 +73,6 @@ const deskBuddy: Project = {
   images: ['/images/desk-buddy-board.png', '/images/desk-buddy-angled.jpg'],
   tags: ['KiCad', 'ESP32-C3', 'USB-C', 'LiPo'],
   link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/desk-buddy' },
-  status: 'Design study',
 }
 
 const imuStrap: Project = {
