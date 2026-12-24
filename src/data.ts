@@ -200,7 +200,7 @@ export const categories: Category[] = [
     icon: 'box',
     previews: [
       '/images/thumbs/imu-strap-board.jpg',
-      '/images/thumbs/lantern.jpg',
+      '/images/thumbs/lantern-cad.jpg',
       '/images/thumbs/dog-collar-pcb.jpg',
     ],
     projects: [
@@ -240,11 +240,10 @@ export const categories: Category[] = [
           'Still to do: write the firmware, build a prototype and test it.',
         ],
         images: [
-          '/images/lantern-finishes.jpg',
+          '/images/lantern-cad.jpg',
           '/images/lantern-section.jpg',
           '/images/lantern-exploded.jpg',
-          '/images/lantern-home.jpg',
-          '/images/lantern-lobby.jpg',
+          '/images/lantern-drawing.jpg',
         ],
         tags: ['Fusion 360', 'Product design', 'ESP32', 'Python'],
         link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/lantern-algae-air-purifier' },
