@@ -242,8 +242,6 @@ export const categories: Category[] = [
         images: [
           '/images/lantern-model.png',
           '/images/lantern-cad.jpg',
-          '/images/lantern-section.jpg',
-          '/images/lantern-exploded.jpg',
         ],
         tags: ['Fusion 360', 'Product design', 'ESP32', 'Python'],
         link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/lantern-algae-air-purifier' },
