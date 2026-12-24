@@ -179,8 +179,8 @@ export const categories: Category[] = [
   },
   {
     slug: 'embedded-biomedical',
-    title: 'Embedded, IoT & Biomedical',
-    navLabel: 'Embedded & Bio',
+    title: 'Embedded & 3D Design',
+    navLabel: 'Embedded & 3D',
     countLabel: '',
     blurb: 'Health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
     projects: [
