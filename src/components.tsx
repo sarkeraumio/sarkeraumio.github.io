@@ -332,7 +332,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <h4 className="font-semibold">
           {project.title}
           {project.status && (
-            <span className="ml-2 rounded-full bg-accent/10 px-2 py-0.5 align-middle font-mono text-[10px] font-medium text-accent">
+            <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-accent/10 px-2 py-0.5 align-middle font-mono text-[10px] font-medium text-accent">
               {project.status}
             </span>
           )}

@@ -196,12 +196,12 @@ export const categories: Category[] = [
     title: 'Embedded & 3D Design',
     navLabel: 'Embedded & 3D',
     countLabel: '',
-    blurb: 'Wearable sensors, health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
+    blurb: 'Wearable sensors, an algae air purifier, health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
     icon: 'box',
     previews: [
       '/images/thumbs/imu-strap-board.jpg',
+      '/images/thumbs/lantern.jpg',
       '/images/thumbs/dog-collar-pcb.jpg',
-      '/images/thumbs/abr-cad.jpg',
     ],
     projects: [
       {
@@ -223,6 +223,31 @@ export const categories: Category[] = [
         ],
         tags: ['KiCad', 'nRF52', 'IMU', 'Fusion 360', 'Wearable'],
         link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/wireless-imu-strap' },
+        status: 'Design study',
+      },
+      {
+        title: 'Lantern: Algae Air Purifier',
+        summary:
+          'A design study for a 1.39 m tall air purifier that combines a 41 L living algae column with a HEPA filter. Performance figures are calculated or estimated, not measured.',
+        details: [
+          'Modeled the full product in Fusion 360: base, algae tank, filter, fan, electronics housing and three color finishes.',
+          'Put the water at the bottom and all electronics on top, so any leak runs into a tray, away from the electronics.',
+          'Sealed the acrylic tank with two O-rings instead of glue. The tank twists into the base and its own weight locks it.',
+          'Checked stability by calculation: it can lean 16.6° when full before tipping, against 9.1° with the tank on top.',
+          'Designed bubble-driven circulation that moves the whole tank in about 13 seconds, so algae should not settle.',
+          'Selected a 24 V system with an ESP32-S3 touch screen, air-quality sensor, fan, pump, LED bars and leak detection.',
+          'Produced engineering drawings, a 43-part list, and assembly and care guides.',
+          'Still to do: write the firmware, build a prototype and test it.',
+        ],
+        images: [
+          '/images/lantern-finishes.jpg',
+          '/images/lantern-section.jpg',
+          '/images/lantern-exploded.jpg',
+          '/images/lantern-home.jpg',
+          '/images/lantern-lobby.jpg',
+        ],
+        tags: ['Fusion 360', 'Product design', 'ESP32', 'Python'],
+        link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/lantern-algae-air-purifier' },
         status: 'Design study',
       },
       {
