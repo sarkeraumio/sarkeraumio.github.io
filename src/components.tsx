@@ -442,6 +442,18 @@ export function Footer() {
           {profile.email}
         </a>
       </div>
+      <p className="mt-6 text-center text-xs text-ink-soft">
+        Design inspired by Mushfique Tanzim Muztaba. If you want to check his original website, you can find it{' '}
+        <a
+          href="https://mushfique-portfolio.vercel.app/"
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-accent underline underline-offset-2 hover:text-ink"
+        >
+          here
+        </a>
+        .
+      </p>
     </footer>
   )
 }
