@@ -76,7 +76,7 @@ function CategoryPage() {
         <h1 className="text-4xl font-bold tracking-tight md:text-5xl">{category.title}</h1>
       </div>
       <p className="mt-3 max-w-2xl text-ink-soft">{category.blurb}</p>
-      <div className="mt-10 grid gap-6">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {category.projects.map((p) => (
           <ProjectCard key={p.title} project={p} />
         ))}
