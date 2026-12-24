@@ -260,7 +260,6 @@ export const categories: Category[] = [
           'Designed bubble-driven circulation that moves the whole tank in about 13 seconds, so algae should not settle.',
           'Selected a 24 V system with an ESP32-S3 touch screen, air-quality sensor, fan, pump, LED bars and leak detection.',
           'Produced engineering drawings, a 43-part list, and assembly and care guides.',
-          'Still to do: write the firmware, build a prototype and test it.',
         ],
         images: [
           '/images/lantern-model.png',
