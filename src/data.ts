@@ -333,14 +333,14 @@ export const experience: Experience[] = [
     company: 'NexGen Robotics Limited / Micro-Clean NexGen Limited',
     role: 'Hardware and Robotics Engineer (Full-time)',
     dates: 'June 2026 – Present',
-    location: 'On-site',
+    location: 'Hong Kong (On-site)',
     bullets: ['Building an autonomous steam surface-cleaning robot.'],
   },
   {
     company: 'Visual Earth Limited / TechPup HugVest',
     role: 'Electronic Engineer Intern',
     dates: 'December 2025 – May 2026',
-    location: 'On-site',
+    location: 'Hong Kong (On-site)',
     bullets: ['Developed a health-monitoring device for dogs.'],
   },
   {
