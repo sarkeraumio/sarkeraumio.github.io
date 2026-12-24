@@ -56,6 +56,48 @@ export const profile = {
   researchgate: 'https://www.researchgate.net/profile/Aumio-Sarker',
 }
 
+// These two appear in more than one section, so they are written once here.
+const deskBuddy: Project = {
+  title: 'Desk Buddy',
+  summary:
+    'A custom ESP32-C3 board for a small battery-powered desk companion that will show the time, weather and animated faces, and react to touch. The PCB design is done, but it has not been built or tested.',
+  details: [
+    'Designed a 44 × 35 mm 2-layer board in KiCad with 35 components. It passes the electrical and design rule checks with 0 errors.',
+    'Built it around an ESP32-C3-MINI-1 module with Wi-Fi and Bluetooth LE, with its antenna extending past the board edge for better signal.',
+    'Added USB-C charging with a BQ24074, which can run the board while the LiPo battery charges, plus a 3.3 V regulator and ESD protection.',
+    'Built the touch button into the PCB as a copper pad, read by a TTP223 touch chip.',
+    'Added a connector for a 128 × 64 OLED, battery voltage sensing, and test pads for a buzzer and an RGB LED.',
+    'Calculated about 44 hours of battery life on a 500 mAh cell, based on an assumed usage pattern.',
+    'Still to do: final part and footprint checks, order and test the board, then write the firmware and design the case.',
+  ],
+  images: ['/images/desk-buddy-board.png', '/images/desk-buddy-angled.jpg'],
+  tags: ['KiCad', 'ESP32-C3', 'USB-C', 'LiPo'],
+  link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/desk-buddy' },
+  status: 'Design study',
+}
+
+const imuStrap: Project = {
+  title: 'Wireless IMU Strap',
+  summary:
+    'A design study for a body-worn motion-capture system: seven tiny wireless sensor nodes, a USB receiver dongle and a 7-slot charging dock. Performance figures are calculated or simulated, not measured.',
+  details: [
+    'Designed three boards in KiCad: a 25 × 20 mm 4-layer sensor node, a USB receiver dongle and a USB-C dock. All schematics pass the electrical rules check with 0 errors.',
+    'Built the node around an nRF52833 and a BNO085 IMU sampling at 200 Hz, with 64 MiB of flash so samples can be recovered if the radio link drops.',
+    'Specified a custom 2.4 GHz time-slotted radio protocol, simulated at 8.7 ms latency (95th percentile), with nodes calculated to stay within 0.15 ms of each other (99th percentile).',
+    'Modeled the enclosure in Fusion 360 around the PCB model: 27.6 × 22.6 × 8.3 mm and an estimated 6.5 g with battery.',
+    'Calculated the power budget: about 8 hours of streaming on a 140 mAh cell, and 0–80 % charge in about an hour.',
+    'Still to do: finish the PCB routing (nearly done on the node and dongle, not started on the dock), write the firmware and build a prototype.',
+  ],
+  images: [
+    '/images/imu-strap-node.jpg',
+    '/images/imu-strap-dongle.jpg',
+    '/images/imu-strap-dock.jpg',
+  ],
+  tags: ['KiCad', 'nRF52', 'IMU', 'Fusion 360', 'Wearable'],
+  link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/wireless-imu-strap' },
+  status: 'Design study',
+}
+
 export const categories: Category[] = [
   {
     slug: 'robotics',
@@ -116,7 +158,7 @@ export const categories: Category[] = [
     title: 'PCB & Power Electronics',
     navLabel: 'PCB & Power',
     countLabel: '',
-    blurb: 'KiCad board design from schematic to DRC, and an 85 kHz wireless charging system for drones.',
+    blurb: 'KiCad board design from schematic to DRC, including an ESP32 desk companion and a wireless IMU strap, and an 85 kHz wireless charging system for drones.',
     icon: 'circuit',
     previews: [
       '/images/thumbs/buck-3d.jpg',
@@ -139,6 +181,8 @@ export const categories: Category[] = [
         images: ['/images/uav-4.png', '/images/uav-3.png', '/images/uav-1.png', '/images/uav-2.png'],
         tags: ['IPT', 'LCC-S', 'Simulink', 'SAE J2954'],
       },
+      deskBuddy,
+      imuStrap,
       {
         title: '3.3 V Buck Converter',
         summary:
@@ -204,27 +248,7 @@ export const categories: Category[] = [
       '/images/thumbs/desk-buddy.jpg',
     ],
     projects: [
-      {
-        title: 'Wireless IMU Strap',
-        summary:
-          'A design study for a body-worn motion-capture system: seven tiny wireless sensor nodes, a USB receiver dongle and a 7-slot charging dock. Performance figures are calculated or simulated, not measured.',
-        details: [
-          'Designed three boards in KiCad: a 25 × 20 mm 4-layer sensor node, a USB receiver dongle and a USB-C dock. All schematics pass the electrical rules check with 0 errors.',
-          'Built the node around an nRF52833 and a BNO085 IMU sampling at 200 Hz, with 64 MiB of flash so samples can be recovered if the radio link drops.',
-          'Specified a custom 2.4 GHz time-slotted radio protocol, simulated at 8.7 ms latency (95th percentile), with nodes calculated to stay within 0.15 ms of each other (99th percentile).',
-          'Modeled the enclosure in Fusion 360 around the PCB model: 27.6 × 22.6 × 8.3 mm and an estimated 6.5 g with battery.',
-          'Calculated the power budget: about 8 hours of streaming on a 140 mAh cell, and 0–80 % charge in about an hour.',
-          'Still to do: finish the PCB routing (nearly done on the node and dongle, not started on the dock), write the firmware and build a prototype.',
-        ],
-        images: [
-          '/images/imu-strap-node.jpg',
-          '/images/imu-strap-dongle.jpg',
-          '/images/imu-strap-dock.jpg',
-        ],
-        tags: ['KiCad', 'nRF52', 'IMU', 'Fusion 360', 'Wearable'],
-        link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/wireless-imu-strap' },
-        status: 'Design study',
-      },
+      imuStrap,
       {
         title: 'Lantern: Algae Air Purifier',
         summary:
@@ -247,24 +271,7 @@ export const categories: Category[] = [
         link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/lantern-algae-air-purifier' },
         status: 'Design study',
       },
-      {
-        title: 'Desk Buddy',
-        summary:
-          'A custom ESP32-C3 board for a small battery-powered desk companion that will show the time, weather and animated faces, and react to touch. The PCB design is done, but it has not been built or tested.',
-        details: [
-          'Designed a 44 × 35 mm 2-layer board in KiCad with 35 components. It passes the electrical and design rule checks with 0 errors.',
-          'Built it around an ESP32-C3-MINI-1 module with Wi-Fi and Bluetooth LE, with its antenna extending past the board edge for better signal.',
-          'Added USB-C charging with a BQ24074, which can run the board while the LiPo battery charges, plus a 3.3 V regulator and ESD protection.',
-          'Built the touch button into the PCB as a copper pad, read by a TTP223 touch chip.',
-          'Added a connector for a 128 × 64 OLED, battery voltage sensing, and test pads for a buzzer and an RGB LED.',
-          'Calculated about 44 hours of battery life on a 500 mAh cell, based on an assumed usage pattern.',
-          'Still to do: final part and footprint checks, order and test the board, then write the firmware and design the case.',
-        ],
-        images: ['/images/desk-buddy-board.png', '/images/desk-buddy-angled.jpg'],
-        tags: ['KiCad', 'ESP32-C3', 'USB-C', 'LiPo'],
-        link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/desk-buddy' },
-        status: 'Design study',
-      },
+      deskBuddy,
       {
         title: 'Blood Pressure Monitoring System',
         summary: 'An automatic, cuff-based blood pressure monitor powered by a BBC micro:bit.',
