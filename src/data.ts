@@ -196,14 +196,37 @@ export const categories: Category[] = [
     title: 'Embedded & 3D Design',
     navLabel: 'Embedded & 3D',
     countLabel: '',
-    blurb: 'Health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
+    blurb: 'Wearable sensors, health-monitoring devices, smart metering with ML anomaly detection, and enclosures designed in Fusion 360.',
     icon: 'box',
     previews: [
+      '/images/thumbs/imu-strap.jpg',
       '/images/thumbs/dog-collar-pcb.jpg',
       '/images/thumbs/abr-cad.jpg',
-      '/images/thumbs/bp-monitor.jpg',
     ],
     projects: [
+      {
+        title: 'Wireless IMU Strap',
+        summary:
+          'A design study for a body-worn motion-capture system: seven tiny wireless sensor nodes, a USB receiver dongle and a 7-slot charging dock. Performance figures are calculated or simulated, not measured.',
+        details: [
+          'Designed three boards in KiCad: a 25 × 20 mm 4-layer sensor node, a USB receiver dongle and a USB-C dock. All schematics pass the electrical rules check with 0 errors.',
+          'Built the node around an nRF52833 and a BNO085 IMU sampling at 200 Hz, with 64 MiB of flash so samples can be recovered if the radio link drops.',
+          'Specified a custom 2.4 GHz time-slotted radio protocol, simulated at 8.7 ms latency (95th percentile), with nodes calculated to stay within 0.15 ms of each other (99th percentile).',
+          'Modeled the enclosure in Fusion 360 around the PCB model: 27.6 × 22.6 × 8.3 mm and an estimated 6.5 g with battery.',
+          'Calculated the power budget: about 8 hours of streaming on a 140 mAh cell, and 0–80 % charge in about an hour.',
+          'Still to do: finish the PCB routing (nearly done on the node and dongle, not started on the dock), write the firmware and build a prototype.',
+        ],
+        images: [
+          '/images/imu-strap-open.jpg',
+          '/images/imu-strap-node.jpg',
+          '/images/imu-strap-enclosure.jpg',
+          '/images/imu-strap-dongle.jpg',
+          '/images/imu-strap-dock.jpg',
+        ],
+        tags: ['KiCad', 'nRF52', 'IMU', 'Fusion 360', 'Wearable'],
+        link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/wireless-imu-strap' },
+        status: 'Design study',
+      },
       {
         title: 'Blood Pressure Monitoring System',
         summary: 'An automatic, cuff-based blood pressure monitor powered by a BBC micro:bit.',
