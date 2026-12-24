@@ -40,7 +40,7 @@ export type Activity = {
 export const profile = {
   name: 'Aumio Sarker',
   headline: 'Hardware & Robotics Engineer',
-  photo: '', // e.g. "/images/me.jpg" — leave empty to show initials
+  photo: '/images/me.jpg', // e.g. "/images/me.jpg" — leave empty to show initials
   bio: "I'm a hardware and robotics engineer. My background spans robotics, power systems, power electronics, IoT wearables, hardware design, biomedical signal processing and wireless power transfer. I'm currently at NexGen Robotics, building an autonomous steam-cleaning robot end to end: electrical, mechanical, navigation and path planning.",
   bio2: 'I enjoy problems where electronics, firmware and mechanical design meet, and I like owning a system end to end until it works. The best way to learn engineering is to build things, break them, and build them better.',
   status: 'Hardware & Robotics Engineer at NexGen Robotics.',
