@@ -74,6 +74,20 @@ export const profile = {
   researchgate: 'https://www.researchgate.net/profile/Aumio-Sarker',
 }
 
+// Shown in Embedded & 3D Design and under the University of Freiburg job.
+const abrEnclosure: Project = {
+  title: 'Enclosure for an Auditory Evoked Response (ABR) Recording System',
+  summary: 'A modular 3D-printed enclosure for an ABR/AER recording system, designed in Fusion 360.',
+  details: [
+    'Three stacking tiers plus a removable lid, so each electronics layer is reachable without disassembly.',
+    'Holds the low-noise amplifier PCB, 9 V battery pack, electrode connections and USB sound card.',
+    'Added port and cable cutouts so USB and electrode leads route cleanly through the stack.',
+    'Printed in PLA on a Bambu Lab printer; it stacks and closes as modeled.',
+  ],
+  images: ['/images/abr-printed.jpg', '/images/abr-cad.png'],
+  tags: ['Fusion 360', '3D printing'],
+}
+
 // Shown in Embedded & 3D Design and under the Visual Earth job.
 const dogCollar: Project = {
   title: 'Dog Health Monitor Collar',
@@ -310,18 +324,7 @@ export const categories: Category[] = [
         link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/Smart-Electricity-Meter' },
       },
       dogCollar,
-      {
-        title: 'Enclosure for an Auditory Evoked Response (ABR) Recording System',
-        summary: 'A modular 3D-printed enclosure for an ABR/AER recording system, designed in Fusion 360.',
-        details: [
-          'Three stacking tiers plus a removable lid, so each electronics layer is reachable without disassembly.',
-          'Holds the low-noise amplifier PCB, 9 V battery pack, electrode connections and USB sound card.',
-          'Added port and cable cutouts so USB and electrode leads route cleanly through the stack.',
-          'Printed in PLA on a Bambu Lab printer; it stacks and closes as modeled.',
-        ],
-        images: ['/images/abr-printed.jpg', '/images/abr-cad.png'],
-        tags: ['Fusion 360', '3D printing'],
-      },
+      abrEnclosure,
     ],
   },
   {
@@ -406,6 +409,7 @@ export const experience: Experience[] = [
     bullets: [
       'Worked on a low-cost, high-performance Auditory Evoked Response (AER) recording system to accurately capture brain responses to sound, supporting hearing research.',
     ],
+    projects: [abrEnclosure],
   },
   {
     company: 'AI Mnemonic Limited',
