@@ -74,6 +74,21 @@ export const profile = {
   researchgate: 'https://www.researchgate.net/profile/Aumio-Sarker',
 }
 
+// Shown in Embedded & 3D Design and under the Visual Earth job.
+const dogCollar: Project = {
+  title: 'Dog Health Monitor Collar',
+  summary:
+    'A wearable collar device that continuously tracks a dog’s health. I designed the custom PCBs, stacked electronics layout and protective housing in Fusion 360.',
+  details: [
+    'Designed custom PCB outlines for a compact wearable, with cutouts for component clearance and mounting.',
+    'Developed a two-board stack (display on top, battery and main components below) to minimize footprint.',
+    'Designed a two-part enclosure with removable lid, display window and chamfered edges.',
+    'Modeled the full assembly to verify fit before fabrication.',
+  ],
+  images: ['/images/dog-collar-enclosure.png', '/images/dog-collar-pcb.png'],
+  tags: ['Fusion 360', 'Wearable', 'PCB'],
+}
+
 // Written here and listed by name in the PCB & Power section below.
 const deskBuddy: Project = {
   title: 'Desk Buddy',
@@ -294,19 +309,7 @@ export const categories: Category[] = [
         tags: ['IoT', 'ThingSpeak', 'ML', 'Python'],
         link: { label: 'GitHub', url: 'https://github.com/sarkeraumio/Smart-Electricity-Meter' },
       },
-      {
-        title: 'Dog Health Monitor Collar',
-        summary:
-          'A wearable collar device that continuously tracks a dog’s health. I designed the custom PCBs, stacked electronics layout and protective housing in Fusion 360.',
-        details: [
-          'Designed custom PCB outlines for a compact wearable, with cutouts for component clearance and mounting.',
-          'Developed a two-board stack (display on top, battery and main components below) to minimize footprint.',
-          'Designed a two-part enclosure with removable lid, display window and chamfered edges.',
-          'Modeled the full assembly to verify fit before fabrication.',
-        ],
-        images: ['/images/dog-collar-enclosure.png', '/images/dog-collar-pcb.png'],
-        tags: ['Fusion 360', 'Wearable', 'PCB'],
-      },
+      dogCollar,
       {
         title: 'Enclosure for an Auditory Evoked Response (ABR) Recording System',
         summary: 'A modular 3D-printed enclosure for an ABR/AER recording system, designed in Fusion 360.',
@@ -393,6 +396,7 @@ export const experience: Experience[] = [
     dates: 'December 2025 – May 2026',
     location: 'Hong Kong (On-site)',
     bullets: ['Developed a health-monitoring device for dogs.'],
+    projects: [dogCollar],
   },
   {
     company: 'Department of Microsystems Engineering (IMTEK), University of Freiburg',

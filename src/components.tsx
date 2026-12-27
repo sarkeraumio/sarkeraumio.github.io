@@ -402,7 +402,7 @@ export function ExperienceItem({ item }: { item: Experience }) {
         </ul>
       )}
       {item.projects && (
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`mt-4 grid gap-4 ${item.projects.length > 1 ? 'sm:grid-cols-2' : 'max-w-xl'}`}>
           {item.projects.map((p) => (
             <ProjectCard key={p.title} project={p} />
           ))}
