@@ -435,8 +435,9 @@ export function ExperienceItem({ item, defaultOpen = false }: { item: Experience
             )}
             {item.projects && (
               <div className={`mt-4 grid gap-4 ${item.projects.length > 1 ? 'sm:grid-cols-2' : 'max-w-xl'}`}>
+                {/* Pictures only here; the full write-up is on the project's section page. */}
                 {item.projects.map((p) => (
-                  <ProjectCard key={p.title} project={p} />
+                  <Carousel key={p.title} images={p.images} alt={p.title} />
                 ))}
               </div>
             )}
