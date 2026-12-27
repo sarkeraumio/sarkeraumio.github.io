@@ -44,30 +44,28 @@ function DesignGroupCard({ group, onOpen }: { group: DesignGroup; onOpen: (d: De
       <div className="mt-6 space-y-4">
         {group.rows.map((row) => (
           // Widths follow each picture's shape, so a row lines up without cropping.
-          <div key={row[0].src} className="flex flex-wrap gap-4">
-            {row.map((d) => {
-              const ratio = d.width / d.height
-              return (
-                <button
-                  key={d.src}
-                  type="button"
-                  onClick={() => onOpen(d)}
-                  aria-label={`Enlarge ${d.title}`}
-                  style={{ flex: `${ratio * 10} 1 ${Math.round(ratio * 190)}px` }}
-                  className="group min-w-0 cursor-zoom-in text-left"
-                >
-                  <img
-                    src={d.src}
-                    alt={d.title}
-                    width={d.width}
-                    height={d.height}
-                    loading="lazy"
-                    className="h-auto w-full rounded-xl border border-line bg-white transition group-hover:border-ink/40 group-hover:shadow-lg group-hover:shadow-ink/10"
-                  />
-                  <span className="mt-2 block text-xs text-ink-soft group-hover:text-ink">{d.title}</span>
-                </button>
-              )
-            })}
+          // On phones, pictures stack, or go two by two when a row has more than two.
+          <div key={row[0].src} className="flex flex-wrap gap-4 sm:flex-nowrap">
+            {row.map((d) => (
+              <button
+                key={d.src}
+                type="button"
+                onClick={() => onOpen(d)}
+                aria-label={`Enlarge ${d.title}`}
+                style={{ flexGrow: (10 * d.width) / d.height }}
+                className={`group min-w-0 cursor-zoom-in text-left sm:basis-0 ${row.length > 2 ? 'basis-2/5' : 'basis-full'}`}
+              >
+                <img
+                  src={d.src}
+                  alt={d.title}
+                  width={d.width}
+                  height={d.height}
+                  loading="lazy"
+                  className="h-auto w-full rounded-xl border border-line bg-white transition group-hover:border-ink/40 group-hover:shadow-lg group-hover:shadow-ink/10"
+                />
+                <span className="mt-2 block text-xs text-ink-soft group-hover:text-ink">{d.title}</span>
+              </button>
+            ))}
           </div>
         ))}
       </div>
