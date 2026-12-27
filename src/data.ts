@@ -14,15 +14,33 @@ export type Project = {
   status?: string
 }
 
+// One picture in a graphic design gallery. Width and height are the picture's
+// real size; they decide how much room it gets in its row.
+export type Design = {
+  title: string
+  src: string
+  width: number
+  height: number
+}
+
+export type DesignGroup = {
+  org: string
+  subtitle: string
+  location: string
+  bullets: string[]
+  rows: Design[][] // each inner list is shown side by side
+}
+
 export type Category = {
   slug: string
   title: string
   navLabel: string
   countLabel: string
   blurb: string
-  icon: 'robot' | 'circuit' | 'box'
+  icon: 'robot' | 'circuit' | 'box' | 'palette'
   previews: string[] // small pictures on the front-page card (4:3, in /public/images/thumbs)
   projects: Project[]
+  designs?: DesignGroup[] // shows galleries instead of project cards
 }
 
 export type Experience = {
@@ -303,6 +321,62 @@ export const categories: Category[] = [
       },
     ],
   },
+  {
+    slug: 'graphic-design',
+    title: 'Graphic Design',
+    navLabel: 'Graphic Design',
+    countLabel: '',
+    blurb: 'A product brochure and exhibition booth for a robotics company, and event posters, a banner and a souvenir for a CityUHK student hall.',
+    icon: 'palette',
+    previews: [
+      '/images/thumbs/design-booth.jpg',
+      '/images/thumbs/design-chess.jpg',
+      '/images/thumbs/design-souvenir.jpg',
+    ],
+    projects: [],
+    designs: [
+      {
+        org: 'NexGen Robotics Limited / Micro-Clean NexGen Limited',
+        subtitle: 'Company brochure and exhibition booth',
+        location: 'Hong Kong',
+        bullets: [
+          'Tri-fold brochure introducing the company, its steam-cleaning robots and its services.',
+          'Exhibition booth graphics that carry the same message to visitors on the show floor.',
+        ],
+        rows: [
+          [
+            { title: 'Brochure, outside', src: '/images/design/nexgen-brochure-outside.jpg', width: 1160, height: 745 },
+            { title: 'Brochure, inside', src: '/images/design/nexgen-brochure-inside.jpg', width: 1160, height: 740 },
+          ],
+          [
+            { title: 'Printed brochure', src: '/images/design/nexgen-brochure-printed.jpg', width: 1428, height: 940 },
+            { title: 'Exhibition booth', src: '/images/design/nexgen-booth.jpg', width: 1200, height: 1600 },
+          ],
+        ],
+      },
+      {
+        org: 'Jockey Club Academy Hall (Hall 4), CityUHK',
+        subtitle: 'Student residence activities',
+        location: 'Hong Kong',
+        bullets: [
+          'Posters for hall events: a chess night, a FIFA 23 tournament, a Holi celebration and a jhalmuri cooking workshop.',
+          'Hall banner, and a souvenir design marking 20 years of the hall.',
+        ],
+        rows: [
+          [
+            { title: 'Chess Night', src: '/images/design/chess-night.jpg', width: 678, height: 968 },
+            { title: 'FIFA 23 Tournament', src: '/images/design/fifa-23.jpg', width: 706, height: 1001 },
+            { title: 'Holi Fiesta', src: '/images/design/holi-fiesta.jpg', width: 675, height: 953 },
+            { title: 'Zesty Bites: Jhalmuri Workshop', src: '/images/design/zesty-bites.jpg', width: 1134, height: 1600 },
+          ],
+          [
+            { title: 'Hall banner', src: '/images/design/jcac-banner.jpg', width: 1466, height: 732 },
+            { title: '20-year souvenir', src: '/images/design/jcac-souvenir.jpg', width: 518, height: 546 },
+          ],
+        ],
+      },
+    ],
+  },
 ]
 
 export const experience: Experience[] = [
@@ -403,6 +477,7 @@ export const activities: Activity[] = [
 
 // Fill in count labels automatically
 for (const c of categories) {
-  const n = c.projects.length
-  c.countLabel = `${n} project${n === 1 ? '' : 's'}`
+  const n = c.designs ? c.designs.length : c.projects.length
+  const word = c.designs ? 'organization' : 'project'
+  c.countLabel = `${n} ${word}${n === 1 ? '' : 's'}`
 }

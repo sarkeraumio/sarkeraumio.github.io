@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { activities, categories, experience } from './data'
+import { DesignGallery } from './DesignGallery'
 import {
   ActivityCard,
   CategoryGrid,
@@ -76,11 +77,15 @@ function CategoryPage() {
         <h1 className="text-4xl font-bold tracking-tight md:text-5xl">{category.title}</h1>
       </div>
       <p className="mt-3 max-w-2xl text-ink-soft">{category.blurb}</p>
-      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {category.projects.map((p) => (
-          <ProjectCard key={p.title} project={p} />
-        ))}
-      </div>
+      {category.designs ? (
+        <DesignGallery groups={category.designs} />
+      ) : (
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {category.projects.map((p) => (
+            <ProjectCard key={p.title} project={p} />
+          ))}
+        </div>
+      )}
     </section>
   )
 }

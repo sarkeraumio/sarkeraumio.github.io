@@ -12,6 +12,7 @@ import {
   Image as ImageIcon,
   Mail,
   MapPin,
+  Palette,
   Phone,
 } from 'lucide-react'
 import { categories, profile, type Activity, type Category, type Experience, type Project } from './data'
@@ -206,13 +207,13 @@ export function Hero() {
 
 /* ───────────────────────── Category cards ───────────────────────── */
 
-const categoryIcons = { robot: Bot, circuit: CircuitBoard, box: Box }
+const categoryIcons = { robot: Bot, circuit: CircuitBoard, box: Box, palette: Palette }
 
 export function CategoryGrid() {
   return (
     <section className="mx-auto mt-20 max-w-6xl px-4">
       <SectionLabel>Explore the work</SectionLabel>
-      <div className="mt-6 grid gap-5 md:grid-cols-3">
+      <div className="mt-6 grid gap-5 md:grid-cols-2">
         {categories.map((c, i) => (
           <CategoryCard key={c.slug} category={c} index={i} />
         ))}
