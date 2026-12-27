@@ -410,8 +410,8 @@ export const experience: Experience[] = [
       'Worked on a low-cost, high-performance Auditory Evoked Response (AER) recording system to accurately capture brain responses to sound, supporting hearing research.',
     ],
     images: [
-      ...abrEnclosure.images,
       '/images/freiburg-setup.jpg',
+      ...abrEnclosure.images,
       '/images/freiburg-ring-model.png',
       '/images/freiburg-ring-parts.png',
       '/images/freiburg-ring-photo.jpg',
