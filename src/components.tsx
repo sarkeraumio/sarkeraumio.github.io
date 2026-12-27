@@ -434,7 +434,7 @@ export function ExperienceItem({ item, defaultOpen = false }: { item: Experience
               </ul>
             )}
             {item.images && (
-              <div className="mt-4 max-w-xl">
+              <div className="mx-auto mt-4 max-w-xl">
                 <Carousel images={item.images} alt={item.company} />
               </div>
             )}
