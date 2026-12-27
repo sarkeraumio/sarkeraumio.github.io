@@ -33,9 +33,9 @@ function Home() {
       <CategoryGrid />
       <section id="experience" className="mx-auto mt-20 max-w-6xl scroll-mt-32 px-4">
         <SectionLabel>Work experience</SectionLabel>
-        <ol className="relative mt-8 space-y-12 before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-line">
-          {experience.map((e) => (
-            <ExperienceItem key={e.company + e.role} item={e} />
+        <ol className="mt-8 space-y-4">
+          {experience.map((e, i) => (
+            <ExperienceItem key={e.company + e.role} item={e} defaultOpen={i === 0} />
           ))}
         </ol>
       </section>

@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
   Bot,
   Box,
+  Calendar,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircuitBoard,
@@ -373,41 +375,74 @@ export function ProjectCard({ project }: { project: Project }) {
   )
 }
 
-/* ───────────────────────── Experience timeline ───────────────────────── */
+/* ───────────────────────── Experience drop-downs ───────────────────────── */
 
-export function ExperienceItem({ item }: { item: Experience }) {
+export function ExperienceItem({ item, defaultOpen = false }: { item: Experience; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen)
+  const panelId = useId()
+
   return (
-    <li className="relative pl-8">
-      <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full border-2 border-ink bg-paper" />
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-lg font-semibold">{item.company}</h3>
-        <span className="font-mono text-xs text-ink-soft">{item.dates}</span>
-      </div>
-      <div className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-ink-soft">
-        <span className="font-medium text-ink">{item.role}</span>
-        {item.location && (
-          <span className="inline-flex items-center gap-1">
-            <MapPin size={12} /> {item.location}
+    <li
+      className={`rounded-2xl border bg-card transition-colors ${open ? 'border-ink/30' : 'border-line hover:border-ink/30'}`}
+    >
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen(!open)}
+          className="flex w-full cursor-pointer items-start justify-between gap-4 rounded-2xl p-5 text-left md:px-7"
+        >
+          <span className="min-w-0">
+            <span className="block text-lg font-semibold leading-snug">{item.company}</span>
+            <span className="mt-0.5 block text-sm font-medium text-ink">{item.role}</span>
+            <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-normal text-ink-soft">
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar size={13} /> {item.dates}
+              </span>
+              {item.location && (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin size={13} /> {item.location}
+                </span>
+              )}
+            </span>
           </span>
-        )}
-      </div>
-      {item.bullets && (
-        <ul className="mt-3 space-y-1 text-sm leading-relaxed text-ink-soft">
-          {item.bullets.map((b) => (
-            <li key={b} className="flex gap-2">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/40" />
-              {b}
-            </li>
-          ))}
-        </ul>
-      )}
-      {item.projects && (
-        <div className={`mt-4 grid gap-4 ${item.projects.length > 1 ? 'sm:grid-cols-2' : 'max-w-xl'}`}>
-          {item.projects.map((p) => (
-            <ProjectCard key={p.title} project={p} />
-          ))}
+          <ChevronDown
+            size={20}
+            aria-hidden
+            className={`mt-1 shrink-0 text-ink-soft transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+          />
+        </button>
+      </h3>
+
+      {/* Animating the grid row from 0fr to 1fr slides the panel to its natural height. */}
+      <div
+        id={panelId}
+        inert={!open}
+        className={`grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+      >
+        <div className="overflow-hidden">
+          <div className="mx-5 border-t border-line pb-6 pt-4 md:mx-7">
+            {item.bullets && (
+              <ul className="space-y-1 text-sm leading-relaxed text-ink-soft">
+                {item.bullets.map((b) => (
+                  <li key={b} className="flex gap-2">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ink/40" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {item.projects && (
+              <div className={`mt-4 grid gap-4 ${item.projects.length > 1 ? 'sm:grid-cols-2' : 'max-w-xl'}`}>
+                {item.projects.map((p) => (
+                  <ProjectCard key={p.title} project={p} />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </li>
   )
 }
