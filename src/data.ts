@@ -399,7 +399,7 @@ export const experience: Experience[] = [
     dates: 'December 2025 – May 2026',
     location: 'Hong Kong (On-site)',
     bullets: ['Developed a health-monitoring device for dogs.'],
-    images: [...dogCollar.images, '/images/dog-vest-photo.jpg'],
+    images: [...dogCollar.images, '/images/dog-vest-photo.jpg', '/images/dog-collar-home.jpg'],
   },
   {
     company: 'Department of Microsystems Engineering (IMTEK), University of Freiburg',

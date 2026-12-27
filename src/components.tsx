@@ -449,7 +449,7 @@ function PictureGrid({ images, title }: { images: string[]; title: string }) {
   const [open, setOpen] = useState<number | null>(null)
   return (
     <>
-      <div className={`mx-auto mt-4 grid grid-cols-2 gap-3 md:gap-4 ${images.length > 2 ? 'lg:grid-cols-3' : 'max-w-3xl'}`}>
+      <div className={`mx-auto mt-4 grid grid-cols-2 gap-3 md:gap-4 ${images.length === 4 ? 'lg:grid-cols-4' : images.length > 2 ? 'lg:grid-cols-3' : 'max-w-3xl'}`}>
         {images.map((src, i) => (
           <button
             key={src}
