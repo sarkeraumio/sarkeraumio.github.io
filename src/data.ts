@@ -392,6 +392,12 @@ export const experience: Experience[] = [
     dates: 'June 2026 – Present',
     location: 'Hong Kong (On-site)',
     bullets: ['Building an autonomous steam surface-cleaning robot.'],
+    images: [
+      '/images/nexgen-robot-cad.jpg',
+      '/images/nexgen-tank-printed.jpg',
+      '/images/nexgen-robot-chassis.jpg',
+      '/images/nexgen-tank-cad.jpg',
+    ],
   },
   {
     company: 'Visual Earth Limited / TechPup HugVest',
