@@ -73,13 +73,13 @@ function DesignGroupCard({ group, onOpen }: { group: DesignGroup; onOpen: (d: De
   )
 }
 
-function Lightbox({
+export function Lightbox({
   designs,
   index,
   onChange,
   onClose,
 }: {
-  designs: Design[]
+  designs: Pick<Design, 'title' | 'src'>[]
   index: number
   onChange: (i: number) => void
   onClose: () => void

@@ -17,6 +17,7 @@ import {
   Palette,
   Phone,
 } from 'lucide-react'
+import { Lightbox } from './DesignGallery'
 import { categories, profile, type Activity, type Category, type Experience, type Project } from './data'
 
 /* ───────────────────────── Navbar ───────────────────────── */
@@ -434,14 +435,42 @@ export function ExperienceItem({ item, defaultOpen = false }: { item: Experience
               </ul>
             )}
             {item.images && (
-              <div className="mx-auto mt-4 max-w-xl">
-                <Carousel images={item.images} alt={item.company} />
-              </div>
+              <PictureGrid images={item.images} title={item.company} />
             )}
           </div>
         </div>
       </div>
     </li>
+  )
+}
+
+// All pictures at once; clicking one enlarges it.
+function PictureGrid({ images, title }: { images: string[]; title: string }) {
+  const [open, setOpen] = useState<number | null>(null)
+  return (
+    <>
+      <div className={`mx-auto mt-4 grid grid-cols-2 gap-3 md:gap-4 ${images.length > 2 ? 'lg:grid-cols-3' : 'max-w-3xl'}`}>
+        {images.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            onClick={() => setOpen(i)}
+            aria-label={`Enlarge picture ${i + 1} of ${images.length}`}
+            className="cursor-zoom-in overflow-hidden rounded-xl border border-line bg-white transition hover:border-ink/40 hover:shadow-lg hover:shadow-ink/10"
+          >
+            <img src={src} alt={`${title}, picture ${i + 1}`} loading="lazy" className="aspect-[4/3] w-full object-contain" />
+          </button>
+        ))}
+      </div>
+      {open !== null && (
+        <Lightbox
+          designs={images.map((src) => ({ src, title }))}
+          index={open}
+          onChange={setOpen}
+          onClose={() => setOpen(null)}
+        />
+      )}
+    </>
   )
 }
 

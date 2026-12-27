@@ -49,7 +49,7 @@ export type Experience = {
   dates: string
   location?: string
   bullets?: string[]
-  images?: string[] // shown as a slider when the job is opened
+  images?: string[] // all shown together when the job is opened
 }
 
 export type Activity = {
