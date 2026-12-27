@@ -412,8 +412,8 @@ export const experience: Experience[] = [
     images: [
       '/images/freiburg-setup.jpg',
       ...abrEnclosure.images,
-      '/images/freiburg-ring-photo.jpg',
       '/images/freiburg-ring-model.png',
+      '/images/freiburg-ring-photo.jpg',
       '/images/freiburg-ring-parts.png',
     ],
   },
