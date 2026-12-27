@@ -49,7 +49,7 @@ export type Experience = {
   dates: string
   location?: string
   bullets?: string[]
-  projects?: Project[]
+  images?: string[] // shown as a slider when the job is opened
 }
 
 export type Activity = {
@@ -399,7 +399,7 @@ export const experience: Experience[] = [
     dates: 'December 2025 – May 2026',
     location: 'Hong Kong (On-site)',
     bullets: ['Developed a health-monitoring device for dogs.'],
-    projects: [dogCollar],
+    images: dogCollar.images,
   },
   {
     company: 'Department of Microsystems Engineering (IMTEK), University of Freiburg',
@@ -409,7 +409,13 @@ export const experience: Experience[] = [
     bullets: [
       'Worked on a low-cost, high-performance Auditory Evoked Response (AER) recording system to accurately capture brain responses to sound, supporting hearing research.',
     ],
-    projects: [abrEnclosure],
+    images: [
+      ...abrEnclosure.images,
+      '/images/freiburg-setup.jpg',
+      '/images/freiburg-ring-model.png',
+      '/images/freiburg-ring-parts.png',
+      '/images/freiburg-ring-photo.jpg',
+    ],
   },
   {
     company: 'AI Mnemonic Limited',
